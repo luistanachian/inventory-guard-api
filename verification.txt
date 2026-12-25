@@ -1,0 +1,9 @@
+PASS Health {'status': 'ok'}
+PASS Seed inventory {'products': 3}
+PASS Order accepted {'orderId': 1, 'sku': 'BAG-101', 'quantity': 3, 'total': 43.5, 'remainingStock': 9}
+PASS Oversell blocked {'code': 'insufficient_stock', 'available': 9}
+PASS Unknown SKU {'code': 'unknown_sku'}
+PASS Invalid quantity {'httpStatus': 400, 'code': 'invalid_order'}
+PASS Atomic stock update {'statuses': [201, 201, 409, 409]}
+PASS CSV export {'rows': [{'sku': 'BAG-101', 'name': 'Canvas tote', 'stock': '9', 'price': '14.50'}, {'sku': 'MUG-204', 'name': 'Ceramic mug', 'stock': '24', 'price': '9.90'}, {'sku': 'NOTE-303', 'name': 'Notebook, A5', 'stock': '2', 'price': '5.25'}]}
+8 checks passed

@@ -1,0 +1,80 @@
+[
+  {
+    "test": "Health",
+    "observed": {
+      "status": "ok"
+    }
+  },
+  {
+    "test": "Seed inventory",
+    "observed": {
+      "products": 3
+    }
+  },
+  {
+    "test": "Order accepted",
+    "observed": {
+      "orderId": 1,
+      "sku": "BAG-101",
+      "quantity": 3,
+      "total": 43.5,
+      "remainingStock": 9
+    }
+  },
+  {
+    "test": "Oversell blocked",
+    "observed": {
+      "code": "insufficient_stock",
+      "available": 9
+    }
+  },
+  {
+    "test": "Unknown SKU",
+    "observed": {
+      "code": "unknown_sku"
+    }
+  },
+  {
+    "test": "Invalid quantity",
+    "observed": {
+      "httpStatus": 400,
+      "code": "invalid_order"
+    }
+  },
+  {
+    "test": "Atomic stock update",
+    "observed": {
+      "statuses": [
+        201,
+        201,
+        409,
+        409
+      ]
+    }
+  },
+  {
+    "test": "CSV export",
+    "observed": {
+      "rows": [
+        {
+          "sku": "BAG-101",
+          "name": "Canvas tote",
+          "stock": "9",
+          "price": "14.50"
+        },
+        {
+          "sku": "MUG-204",
+          "name": "Ceramic mug",
+          "stock": "24",
+          "price": "9.90"
+        },
+        {
+          "sku": "NOTE-303",
+          "name": "Notebook, A5",
+          "stock": "2",
+          "price": "5.25"
+        }
+      ]
+    }
+  }
+]
